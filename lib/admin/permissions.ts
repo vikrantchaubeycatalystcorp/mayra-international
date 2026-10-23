@@ -22,6 +22,7 @@ export type Resource =
   | "users"
   | "admins"
   | "settings"
+  | "youtube-shorts"
   | "analytics"
   | "logs";
 
@@ -38,6 +39,7 @@ const PERMISSION_MAP: Record<AdminRole, Record<Resource, Permission[]>> = {
     users: ["view", "manage", "export", "delete"],
     admins: ["view", "create", "edit", "delete", "manage"],
     settings: ["view", "edit", "manage"],
+    "youtube-shorts": ["view", "create", "edit", "delete", "manage"],
     analytics: ["view"],
     logs: ["view"],
   },
@@ -53,6 +55,7 @@ const PERMISSION_MAP: Record<AdminRole, Record<Resource, Permission[]>> = {
     users: ["view", "manage", "export"],
     admins: [],
     settings: ["view"],
+    "youtube-shorts": ["view", "create", "edit", "delete", "manage"],
     analytics: ["view"],
     logs: ["view"],
   },
@@ -68,6 +71,7 @@ const PERMISSION_MAP: Record<AdminRole, Record<Resource, Permission[]>> = {
     users: ["view"],
     admins: [],
     settings: [],
+    "youtube-shorts": [],
     analytics: ["view"],
     logs: [],
   },
@@ -83,6 +87,7 @@ const PERMISSION_MAP: Record<AdminRole, Record<Resource, Permission[]>> = {
     users: ["view"],
     admins: [],
     settings: [],
+    "youtube-shorts": [],
     analytics: ["view"],
     logs: [],
   },

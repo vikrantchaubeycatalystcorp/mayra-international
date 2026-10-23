@@ -6,7 +6,7 @@ import { revalidateEntity } from "@/lib/revalidate";
 import { parseYouTubeId, youTubeThumb } from "@/lib/youtube";
 
 export async function GET(req: NextRequest) {
-  const auth = await requireAdmin(req, "settings", "view");
+  const auth = await requireAdmin(req, "youtube-shorts", "view");
   if (auth instanceof NextResponse) return auth;
 
   const { search } = getSearchParams(req);
@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const auth = await requireAdmin(req, "settings", "edit");
+  const auth = await requireAdmin(req, "youtube-shorts", "create");
   if (auth instanceof NextResponse) return auth;
 
   try {

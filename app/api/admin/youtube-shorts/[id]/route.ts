@@ -8,7 +8,7 @@ import { parseYouTubeId, youTubeThumb } from "@/lib/youtube";
 type Props = { params: Promise<{ id: string }> };
 
 export async function GET(req: NextRequest, { params }: Props) {
-  const auth = await requireAdmin(req, "settings", "view");
+  const auth = await requireAdmin(req, "youtube-shorts", "view");
   if (auth instanceof NextResponse) return auth;
 
   const { id } = await params;
@@ -19,7 +19,7 @@ export async function GET(req: NextRequest, { params }: Props) {
 }
 
 export async function PUT(req: NextRequest, { params }: Props) {
-  const auth = await requireAdmin(req, "settings", "edit");
+  const auth = await requireAdmin(req, "youtube-shorts", "edit");
   if (auth instanceof NextResponse) return auth;
 
   const { id } = await params;
@@ -78,7 +78,7 @@ export async function PUT(req: NextRequest, { params }: Props) {
 }
 
 export async function DELETE(req: NextRequest, { params }: Props) {
-  const auth = await requireAdmin(req, "settings", "manage");
+  const auth = await requireAdmin(req, "youtube-shorts", "delete");
   if (auth instanceof NextResponse) return auth;
 
   const { id } = await params;
