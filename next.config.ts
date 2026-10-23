@@ -35,9 +35,13 @@ const nextConfig: NextConfig = {
       "@radix-ui/react-tooltip",
     ],
   },
-  // /articles was a placeholder page; editorial content lives under /news.
   async redirects() {
-    return [{ source: "/articles", destination: "/news", permanent: true }];
+    return [
+      // /articles was a placeholder page; editorial content lives under /news.
+      { source: "/articles", destination: "/news", permanent: true },
+      // The old split child sitemaps were merged into the single /sitemap.xml.
+      { source: "/sitemaps/sitemap/:id.xml", destination: "/sitemap.xml", permanent: true },
+    ];
   },
   // Enable compression and optimize output
   compress: true,
