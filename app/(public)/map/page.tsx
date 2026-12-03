@@ -4,7 +4,8 @@ import { prisma } from "../../../lib/db";
 import { MapClientWrapper } from "../../../components/map/MapClientWrapper";
 import { SITE_URL } from "../../../lib/sitemap";
 
-export const revalidate = 60;
+// Loads every geocoded college; admin edits revalidate /map on demand.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "World College Map",

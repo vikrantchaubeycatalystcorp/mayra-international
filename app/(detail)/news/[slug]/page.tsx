@@ -9,7 +9,9 @@ import { LiveBadge } from "../../../../components/shared/LiveBadge";
 import { formatDate, getReadTime, normalizeImageUrl } from "../../../../lib/utils";
 import { JsonLd, newsArticleJsonLd, breadcrumbJsonLd, pageTitle } from "../../../../lib/seo";
 
-export const revalidate = 60;
+// Admin edits revalidate the page on demand (revalidateEntity), so a long
+// window only limits how often crawlers trigger DB-backed regenerations.
+export const revalidate = 86400;
 
 const categoryIconMap: Record<string, React.ElementType> = {
   Exams: BookOpen,

@@ -1,7 +1,7 @@
 import { prisma } from "../../../lib/db";
 import { NewsClient } from "./NewsClient";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default async function NewsPage() {
   const news = await prisma.newsArticle.findMany({

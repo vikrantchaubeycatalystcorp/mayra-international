@@ -21,8 +21,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "..
 import { cn, formatCurrency, getGradientForLetter, normalizeDownloadUrl } from "../../../../lib/utils";
 import { JsonLd, collegeJsonLd, collegeFaqs, faqJsonLd, breadcrumbJsonLd, DEFAULT_OG_IMAGES, pageTitle } from "../../../../lib/seo";
 import { FaqSection } from "../../../../components/shared/FaqSection";
+import { getSimilarColleges } from "../../../../lib/cached-queries";
 
-export const revalidate = 60;
+// Admin edits revalidate the page on demand (revalidateEntity), so a long
+// window only limits how often crawlers trigger DB-backed regenerations.
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -65,15 +68,9 @@ export default async function CollegeDetailPage({ params }: Props) {
   });
   if (!college) notFound();
 
-  const similarColleges = await prisma.college.findMany({
-    where: {
-      isActive: true,
-      id: { not: college.id },
-      streams: { hasSome: college.streams },
-    },
-    take: 4,
-    orderBy: { rating: "desc" },
-  });
+  const similarColleges = (await getSimilarColleges([...college.streams].sort()))
+    .filter((c) => c.id !== college.id)
+    .slice(0, 4);
 
   const gradient = getGradientForLetter(college.name[0]);
   const brochureUrl = normalizeDownloadUrl(college.brochureUrl);

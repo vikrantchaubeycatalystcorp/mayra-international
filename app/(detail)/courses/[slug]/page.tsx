@@ -35,7 +35,9 @@ import { formatCurrency } from "../../../../lib/utils";
 import { JsonLd, courseJsonLd, courseFaqs, faqJsonLd, breadcrumbJsonLd, DEFAULT_OG_IMAGES, pageTitle } from "../../../../lib/seo";
 import { FaqSection } from "../../../../components/shared/FaqSection";
 
-export const revalidate = 60;
+// Admin edits revalidate the page on demand (revalidateEntity), so a long
+// window only limits how often crawlers trigger DB-backed regenerations.
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ slug: string }> };
 

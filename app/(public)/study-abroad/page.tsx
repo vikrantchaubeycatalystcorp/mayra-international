@@ -7,7 +7,7 @@ import { Button } from "../../../components/ui/button";
 import { JsonLd, STUDY_ABROAD_FAQS, faqJsonLd, breadcrumbJsonLd } from "../../../lib/seo";
 import { FaqSection } from "../../../components/shared/FaqSection";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 interface StudyAbroadCountryRow {
   id: string;
