@@ -10,7 +10,7 @@ export const getLayoutMetadata = unstable_cache(
     return { seo, company };
   },
   ["layout-metadata"],
-  { revalidate: 300 }
+  { revalidate: 3600 }
 );
 
 export const getNavbarData = unstable_cache(
@@ -111,7 +111,7 @@ export const getNavbarData = unstable_cache(
     };
   },
   ["navbar-data"],
-  { revalidate: 300 }
+  { revalidate: 3600 }
 );
 
 export const getFooterData = unstable_cache(
@@ -259,5 +259,32 @@ export const getFooterData = unstable_cache(
     return { company, footerSections, socialLinks, legalLinks: dedupedLegalLinks, trustBadges: filteredBadges, appDownloads: filteredAppDownloads };
   },
   ["footer-data"],
-  { revalidate: 300 }
+  { revalidate: 3600 }
+);
+
+// Detail-page sidebars. `hasSome` on an array column can't use an index in
+// CockroachDB, so each query scans the whole table. Cache per stream set so
+// crawler-driven ISR regenerations don't repeat that scan on every page.
+// Callers pass sorted streams (for cache-key reuse) and drop the current record.
+export const getSimilarColleges = unstable_cache(
+  async (streams: string[]) =>
+    prisma.college.findMany({
+      where: { isActive: true, streams: { hasSome: streams } },
+      select: { id: true, slug: true, name: true, city: true },
+      take: 5,
+      orderBy: { rating: "desc" },
+    }),
+  ["similar-colleges"],
+  { revalidate: 86400 }
+);
+
+export const getRelatedExams = unstable_cache(
+  async (streams: string[]) =>
+    prisma.exam.findMany({
+      where: { isActive: true, streams: { hasSome: streams } },
+      select: { id: true, slug: true, name: true, level: true, streams: true },
+      take: 6,
+    }),
+  ["related-exams"],
+  { revalidate: 86400 }
 );

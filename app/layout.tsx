@@ -22,7 +22,11 @@ function freshSeo(value: string | null | undefined): string | undefined {
   return value && !STALE_SEO_COPY.test(value) ? value : undefined;
 }
 
-export const revalidate = 300;
+// The shortest revalidate in a route's segments wins, so this caps every page
+// on the site. Keep it long: admin edits to navbar/footer/SEO data revalidate
+// the layout on demand (revalidateEntity), and a short value here makes
+// crawlers regenerate thousands of detail pages (billed as ISR writes).
+export const revalidate = 86400;
 
 const inter = Inter({
   subsets: ["latin"],

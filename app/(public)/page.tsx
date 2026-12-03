@@ -12,7 +12,7 @@ import { NewsletterCtaServer } from "./NewsletterCtaServer";
 import type { Metadata } from "next";
 import { SITE_URL } from "../../lib/sitemap";
 
-export const revalidate = 300;
+export const revalidate = 3600;
 
 // Set here rather than in the root layout, where every page would inherit it.
 export const metadata: Metadata = {

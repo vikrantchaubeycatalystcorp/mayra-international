@@ -2,7 +2,7 @@ import { prisma } from "../../../lib/db";
 import { BrowseAllLink } from "../../../components/shared/BrowseAllLink";
 import { CoursesClient } from "./CoursesClient";
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export default async function CoursesPage() {
   const courses = await prisma.course.findMany({

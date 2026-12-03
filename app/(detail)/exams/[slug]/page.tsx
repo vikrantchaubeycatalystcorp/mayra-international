@@ -18,8 +18,11 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "..
 import { formatDate } from "../../../../lib/utils";
 import { JsonLd, examJsonLd, examFaqs, faqJsonLd, breadcrumbJsonLd, DEFAULT_OG_IMAGES, pageTitle } from "../../../../lib/seo";
 import { FaqSection } from "../../../../components/shared/FaqSection";
+import { getRelatedExams } from "../../../../lib/cached-queries";
 
-export const revalidate = 60;
+// Admin edits revalidate the page on demand (revalidateEntity), so a long
+// window only limits how often crawlers trigger DB-backed regenerations.
+export const revalidate = 86400;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -53,14 +56,9 @@ export default async function ExamDetailPage({ params }: Props) {
   const exam = await prisma.exam.findUnique({ where: { slug } });
   if (!exam) notFound();
 
-  const relatedExams = await prisma.exam.findMany({
-    where: {
-      isActive: true,
-      id: { not: exam.id },
-      streams: { hasSome: exam.streams },
-    },
-    take: 5,
-  });
+  const relatedExams = (await getRelatedExams([...exam.streams].sort()))
+    .filter((e) => e.id !== exam.id)
+    .slice(0, 5);
 
   const syllabus = (exam.syllabus as { section: string; topics: string[] }[]) || [];
 
